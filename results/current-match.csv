@@ -1,0 +1,4 @@
+scenario,irradiance_w_m2,matched_gap_ev,matched_series_ma_cm2,fixed_gap_ev,fixed_top_ma_cm2,fixed_silicon_ma_cm2,fixed_series_ma_cm2
+AM1.5G ideal,1000.370656,1.720320,21.905404,1.641644,24.339338,19.471470,19.471470
+AM1.5G 90% absorption,1000.370656,1.641644,21.905404,1.641644,21.905404,21.905404,21.905404
+Reduced blue 90% absorption,939.167219,1.600323,20.649658,1.641644,19.645061,21.654255,19.645061

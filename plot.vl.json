@@ -1,0 +1,23 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": "Two-terminal perovskite–silicon tandem current matching",
+  "description": "Short-circuit current versus the perovskite bandgap for the two 90% absorptance scenarios.",
+  "data": {"url": "results/bandgap-sweep.csv"},
+  "transform": [
+    {"filter": "datum.scenario !== 'AM1.5G ideal'"},
+    {"fold": ["top_ma_cm2", "silicon_ma_cm2", "series_ma_cm2"], "as": ["channel", "current"]}
+  ],
+  "config": {"font": "Arial", "view": {"stroke": null}, "axis": {"labelFontSize": 12, "titleFontSize": 12}},
+  "facet": {"column": {"field": "scenario", "type": "nominal", "title": null}},
+  "spec": {
+    "width": 265,
+    "height": 230,
+    "mark": {"type": "line", "strokeWidth": 2.4},
+    "encoding": {
+      "x": {"field": "top_gap_ev", "type": "quantitative", "title": "Perovskite bandgap (eV)", "scale": {"zero": false}},
+      "y": {"field": "current", "type": "quantitative", "title": "Current density (mA/cm²)", "scale": {"zero": false}},
+      "color": {"field": "channel", "type": "nominal", "title": null, "scale": {"domain": ["top_ma_cm2", "silicon_ma_cm2", "series_ma_cm2"], "range": ["#a7461f", "#34518a", "#24776d"]}, "legend": {"labelExpr": "datum.label === 'top_ma_cm2' ? 'Perovskite' : datum.label === 'silicon_ma_cm2' ? 'Silicon' : 'Series limit'"}},
+      "strokeDash": {"field": "channel", "type": "nominal", "scale": {"domain": ["top_ma_cm2", "silicon_ma_cm2", "series_ma_cm2"], "range": [[1, 0], [1, 0], [5, 4]]}}
+    }
+  }
+}
